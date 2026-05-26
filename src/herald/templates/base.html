@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}The Khalkedon Herald{% endblock %}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; background: #faf8f4; color: #2a2a2a; }
+    nav { border-bottom: 2px solid #2a2a2a; padding: 0.75rem 1.5rem; display: flex; gap: 1.5rem; align-items: baseline; }
+    nav a { color: #2a2a2a; text-decoration: none; font-size: 0.9rem; }
+    nav a:hover { text-decoration: underline; }
+    nav .title { font-weight: bold; font-size: 1.1rem; letter-spacing: 0.05em; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav>
+    <a href="/" class="title">The Khalkedon Herald</a>
+    <a href="/issues">Past Issues</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

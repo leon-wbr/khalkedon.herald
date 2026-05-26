@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block head %}
+<style>
+  .issue { background: #fff; border: 1px solid #ddd; padding: 1.5rem; overflow-x: auto; }
+  .issue pre { font-family: "Courier New", Courier, monospace; font-size: 0.8rem; line-height: 1.4; white-space: pre; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="issue">
+  <pre>{{ body }}</pre>
+</div>
+{% endblock %}

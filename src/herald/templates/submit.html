@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Submit - The Khalkedon Herald{% endblock %}
+
+{% block head %}
+<style>
+  h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; font-style: italic; }
+  .form-group { margin-bottom: 1.2rem; }
+  label { display: block; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  textarea {
+    width: 100%; min-height: 10rem; padding: 0.75rem;
+    font-family: "Courier New", Courier, monospace; font-size: 0.85rem;
+    border: 1px solid #bbb; background: #fff; color: #2a2a2a;
+    resize: vertical;
+  }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: #2a2a2a; }
+  input[type="text"] {
+    width: 100%; max-width: 20rem; padding: 0.5rem 0.75rem;
+    font-family: "Courier New", Courier, monospace; font-size: 0.85rem;
+    border: 1px solid #bbb; background: #fff; color: #2a2a2a;
+  }
+  button {
+    font-family: Georgia, serif; font-size: 0.9rem;
+    padding: 0.5rem 1.5rem; border: 2px solid #2a2a2a;
+    background: #2a2a2a; color: #faf8f4; cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+  button:hover { background: #faf8f4; color: #2a2a2a; }
+  .message { padding: 0.75rem 1rem; margin-bottom: 1.5rem; border-left: 3px solid; font-size: 0.9rem; }
+  .message.success { border-color: #4a7a4a; background: #f0f5f0; color: #3a5a3a; }
+  .message.error { border-color: #8a3a3a; background: #f5f0f0; color: #6a2a2a; }
+  .guidance { font-size: 0.85rem; color: #555; margin-bottom: 1.5rem; line-height: 1.5; }
+  .guidance p { margin: 0.3rem 0; }
+  .counter { font-size: 0.8rem; color: #888; margin-top: 0.3rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Submit to the Herald</h1>
+<p class="subtitle">All citizens of Khalkedon may contribute dispatches and features.</p>
+
+<div class="guidance">
+  <p>Brief <strong>dispatches</strong> are printed in the columns of the Herald as they come.
+  Longer <strong>features</strong> may find their way onto the front page, though the
+  scribes make no promises as to when the ink will dry.</p>
+</div>
+
+{% if success %}
+<div class="message success">{{ success }}</div>
+{% endif %}
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/submit">
+  <div class="form-group">
+    <label for="body">Your words</label>
+    <textarea id="body" name="body" placeholder="Write your dispatch or feature here..." oninput="updateCounter()">{{ body or '' }}</textarea>
+    <div class="counter" id="counter"></div>
+  </div>
+  <div class="form-group">
+    <label for="pen_name">Pen name <span style="color: #888; font-weight: normal;">(optional)</span></label>
+    <input type="text" id="pen_name" name="pen_name" placeholder="A Concerned Citizen" value="{{ pen_name or '' }}">
+  </div>
+  <button type="submit">Send to the Scribes</button>
+</form>
+
+<script>
+function updateCounter() {
+  var len = document.getElementById('body').value.length;
+  var el = document.getElementById('counter');
+  if (len === 0) { el.textContent = ''; return; }
+  if (len < 20) { el.textContent = len + ' characters \u2014 a few more words, if you please'; return; }
+  if (len <= 300) { el.textContent = len + ' characters \u2014 a dispatch'; }
+  else { el.textContent = len + ' characters \u2014 a feature'; }
+}
+updateCounter();
+</script>
+{% endblock %}

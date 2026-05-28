@@ -25,6 +25,23 @@ DOUBLE_WIDTH_OFF = b"\x1b\x57\x00"  # ESC W 0  — Double-width off
 DOUBLE_HEIGHT_ON = b"\x1b\x77\x01"   # ESC w 1  — Double-height on
 DOUBLE_HEIGHT_OFF = b"\x1b\x77\x00"  # ESC w 0  — Double-height off
 
+DOUBLE_STRIKE_ON = b"\x1b\x47"   # ESC G  — Double-strike on (two-pass, darker)
+DOUBLE_STRIKE_OFF = b"\x1b\x48"  # ESC H  — Double-strike off
+
+EMPHASIZED_ON = b"\x1b\x45"   # ESC E  — Emphasized on (horiz shifted double-dot)
+EMPHASIZED_OFF = b"\x1b\x46"  # ESC F  — Emphasized off
+
+
+def char_style(n: int) -> bytes:
+    """ESC q n — Select character style.
+
+    n=0: Normal, n=1: Outline, n=2: Shadow, n=3: Outline+Shadow.
+    Characters are algorithmically produced. Does not work with line graphics.
+    ML1120: EPS FX / IBM III compatible.
+    """
+    return b"\x1b\x71" + bytes([n])
+
+
 # ── Pitch ────────────────────────────────────────────────────────────
 
 PITCH_10 = b"\x1b\x50"  # ESC P  — Select 10 cpi

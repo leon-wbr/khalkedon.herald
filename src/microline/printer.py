@@ -93,6 +93,20 @@ class Printer:
         yield
         self._transport.write(codes.DOUBLE_HEIGHT_OFF)
 
+    @contextmanager
+    def double_strike(self) -> Generator[None, None, None]:
+        """Context manager for double-strike (two-pass, darker output)."""
+        self._transport.write(codes.DOUBLE_STRIKE_ON)
+        yield
+        self._transport.write(codes.DOUBLE_STRIKE_OFF)
+
+    @contextmanager
+    def char_style(self, style: int) -> Generator[None, None, None]:
+        """Context manager for character style (0=normal, 1=outline, 2=shadow, 3=outline+shadow)."""
+        self._transport.write(codes.char_style(style))
+        yield
+        self._transport.write(codes.char_style(0))
+
     # ── Pitch ────────────────────────────────────────────────────────
 
     def set_pitch(self, cpi: Literal[10, 12, 17]) -> None:

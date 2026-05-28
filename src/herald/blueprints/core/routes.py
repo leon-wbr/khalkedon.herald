@@ -88,6 +88,38 @@ def draft_bin():
     )
 
 
+@bp.route("/draft-v2")
+def draft_v2():
+    """Preview the v2 enhanced layout — same text, annotated with effects."""
+    from herald.compose import compose_page
+    from herald.render_escp_v2 import annotate_v2_html
+
+    body = compose_page(date=datetime.date.today(), edition_no=0)
+    body_html = annotate_v2_html(body)
+    return render_template("today_v2.html", body_html=body_html)
+
+
+@bp.route("/draft-v2.txt")
+@bp.route("/draft-v2.bin")
+def draft_v2_bin():
+    """Compose a fresh page with enhanced ESC/P formatting (v2)."""
+    from herald.compose import compose_page, _fetch_all
+    from herald.render_escp_v2 import render_escp_v2
+
+    today = datetime.date.today()
+    data = _fetch_all(today)
+    body = compose_page(date=today, edition_no=0)
+    escp = render_escp_v2(body, cartoon=data.get("cartoon"))
+
+    ext = "txt" if request.path.endswith(".txt") else "bin"
+    filename = f"herald-v2-{today.isoformat()}.{ext}"
+    return Response(
+        escp,
+        content_type="application/octet-stream",
+        headers={"Content-Disposition": f"attachment; filename={filename}"},
+    )
+
+
 @bp.route("/issues")
 def issues():
     newsletters = db.session.execute(

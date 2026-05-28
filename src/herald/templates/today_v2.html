@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Draft v2 — The Khalkedon Herald{% endblock %}
+
+{% block head %}
+<style>
+  .issue { background: #fff; border: 1px solid #ddd; padding: 1.5rem; overflow-x: auto; }
+  .issue pre { font-family: "Courier New", Courier, monospace; font-size: 0.8rem; line-height: 1.4; white-space: pre; }
+  .v2-banner {
+    background: #2a2a2a; color: #faf8f4; padding: 0.5rem 1rem; margin-bottom: 1rem;
+    font-family: "Courier New", monospace; font-size: 0.85rem;
+  }
+  .v2-banner a { color: #ccc; }
+  .v2-legend {
+    font-family: "Courier New", monospace; font-size: 0.75rem; line-height: 1.6;
+    background: #f0ede8; border: 1px solid #ddd; padding: 0.75rem 1rem; margin-bottom: 1rem;
+  }
+  .v2-legend span { padding: 1px 4px; margin-right: 0.5rem; }
+  .eff-dw { background: #ffe0b2; }
+  .eff-dh { background: #ffccbc; }
+  .eff-em { background: #c8e6c9; font-weight: bold; }
+  .eff-ds { background: #bbdefb; text-shadow: 0.5px 0 0 currentColor; }
+  .eff-ol { background: #e1bee7; -webkit-text-stroke: 0.3px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="v2-banner">
+  DRAFT v2 — Enhanced ESC/P preview (ML-1120 9-pin features)
+  &nbsp;|&nbsp; <a href="/draft-v2.bin">Download .bin</a>
+  &nbsp;|&nbsp; <a href="/draft">Compare v1</a>
+</div>
+<div class="v2-legend">
+  <span class="eff-dw">Double-width</span>
+  <span class="eff-dh">Double-height</span>
+  <span class="eff-em">Emphasized</span>
+  <span class="eff-ds">Double-strike</span>
+  <span class="eff-ol">Outline style</span>
+  &mdash; Effects applied on the actual dot-matrix output
+</div>
+<div class="issue">
+  <pre>{{ body_html | safe }}</pre>
+</div>
+{% endblock %}

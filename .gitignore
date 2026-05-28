@@ -12,6 +12,9 @@ build/
 # Data
 data/
 
+# Models
+models/
+
 # Binary/output files
 *.bin
 *.pdf

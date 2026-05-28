@@ -7,9 +7,14 @@ build/
 
 # Environment
 .venv/
+.env
 
 # Data
 data/
+
+# Binary/output files
+*.bin
+*.pdf
 
 # Superpowers specs/plans
 docs/superpowers/
@@ -17,4 +22,12 @@ docs/superpowers/
 # IDE
 .idea/
 .vscode/
+.cursor/
 *.swp
+
+# Tools
+.claude/
+.codegraph/
+.smallcode/
+.memory/
+.pytest_cache/
